@@ -162,7 +162,7 @@ class Sicoob extends BoletoAbstract
 
         if ($this->identificadorNegocio) {
             return  $this->getIdentificadorNegocio() . $this->getAgencia() . self::zeroFill($this->getConvenio(), 9) .
-                $this->getNossoNumero(false) . self::zeroFill($this->getNumParcelas(), 3);
+                self::zeroFill($this->getNossoNumero(false), 9) . self::zeroFill($this->getModalidade(), 2);
         }
 
         return $this->getCarteira() . $this->getAgencia() . self::zeroFill($this->getCarteira(), 2) . self::zeroFill($this->getConvenio(), 7) .
