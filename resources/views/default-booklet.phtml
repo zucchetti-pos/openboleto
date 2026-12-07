@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title><?php echo $cedente; ?></title>
+
+    <style type="text/css">
+        <?php include $resource_path . '/css/styles.css' ?><?php include $resource_path . '/css/pdf.css' ?>@page {
+            margin: 0;
+        }
+
+        /* teste */
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .carne {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .carne-container {
+            width: 845px;
+            max-width: calc(100% - 24px);
+            margin-left: 12px;
+            margin-right: 12px;
+            padding-top: 12px;
+        }
+
+        .carne-recibo {
+            float: left;
+            width: 21%;
+        }
+
+        .carne-recibo .table-boleto {
+            width: 100% !important;
+            font-size: 6px !important;
+        }
+
+        .carne-ficha {
+            float: left;
+            width: 77%;
+            margin-left: 1%;
+        }
+
+        .carne-ficha .table-boleto {
+            width: 100% !important;
+            font-size: 6px !important;
+        }
+
+        .carne-ficha .table-boleto td.notopborder .conteudo {
+            height: 7px !important;
+            min-height: 7px !important;
+            line-height: 7px !important;
+            font-size: 6px !important;
+        }
+
+        .table-boleto .conteudo {
+            height: 11px !important;
+            min-height: 11px !important;
+            font-size: 8px !important;
+            line-height: 11px !important;
+        }
+
+        .table-boleto .logobanco {
+            max-width: 95px !important;
+        }
+
+        .table-boleto .logobanco img {
+            max-width: 95px;
+            max-height: 23px;
+        }
+
+        .table-boleto .logocontainer {
+            display: inline-block;
+            width: 25% !important;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .table-boleto .codbanco {
+            display: inline-block;
+            vertical-align: middle;
+            width: auto !important;
+            margin-left: 3px !important;
+            padding: 0 2px !important;
+            font-size: 11px !important;
+        }
+
+        .linha-pontilhada {
+            font-size: 7px;
+            line-height: 8px;
+            margin: 12px 0 4px;
+        }
+
+        .carne-clear {
+            clear: both;
+        }
+
+        .info {
+            max-height: calc(100% - 24px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="carne">
+        <div class="carne-container">
+
+            <div class="carne-recibo">
+                <table class="table-boleto" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td>
+                            <div class="titulo">Vencimento</div>
+                            <div class="conteudo"><?php echo $data_vencimento ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">Agência/Código do Beneficiário</div>
+                            <div class="conteudo"><?php echo $agencia_codigo_cedente ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">Espécie</div>
+                            <div class="conteudo"><?php echo $especie ?></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="titulo">Quantidade</div>
+                            <div class="conteudo"><?php echo $quantidade ?></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="titulo">(=) Valor Documento</div>
+                            <div class="conteudo"><?php echo $valor_documento ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">(-) Descontos / Abatimentos</div>
+                            <div class="conteudo"><?php echo $desconto_abatimento ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">(-) Outras deduções</div>
+                            <div class="conteudo"><?php echo $outras_deducoes ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">(+) Mora / Multa</div>
+                            <div class="conteudo"><?php echo $mora_multa ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">(+) Outros acréscimos</div>
+                            <div class="conteudo"><?php echo $outros_acrescimos ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bottomborder">
+                            <div class="titulo">(=) Valor cobrado</div>
+                            <div class="conteudo"><?php echo $valor_cobrado ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">Nº documento</div>
+                            <div class="conteudo"><?php echo $numero_documento ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="titulo">Nosso número</div>
+                            <div class="conteudo"><?php echo $nosso_numero ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bottomborder">
+                            <div class="titulo">Pagador</div>
+                            <div class="conteudo"><?php echo $cedente ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bottomborder">
+                            <div class="titulo">CNPJ do Beneficiário</div>
+                            <div class="conteudo"><?php echo $cedente_cpf_cnpj ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bottomborder">
+                            <div class="titulo">Endereço do Beneficiário</div>
+                            <div class="conteudo"><?php echo $cedente_endereco1 ?></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="carne-ficha">
+                <?php include('partials/ficha-de-compensacao.phtml') ?>
+            </div>
+
+            <div class="carne-clear"></div>
+
+            <div class="linha-pontilhada">
+                Corte na linha pontilhada
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
