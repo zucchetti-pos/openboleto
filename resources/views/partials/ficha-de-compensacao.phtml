@@ -21,10 +21,25 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 
-<table class="table-boleto" cellpadding="0" cellspacing="0" border="0">
+<table class="table-boleto<?php echo !empty($booklet_sicoob_header) ? ' sicoob-only' : ''; ?>" cellpadding="0" cellspacing="0" border="0">
     <tbody>
     <tr>
         <td valign="bottom" colspan="8" class="noborder nopadding">
+            <?php if (!empty($booklet_sicoob_header)) : ?>
+            <div class="boleto-header">
+                <span class="boleto-header-item boleto-logo">
+                    <img src="<?php echo $logo_banco; ?>" alt="logotipo do banco">
+                </span>
+                <span class="boleto-header-item boleto-pipe">|</span>
+                <span class="boleto-header-item boleto-codigo">
+                    <?php echo $codigo_banco_com_dv; ?>
+                </span>
+                <span class="boleto-header-item boleto-pipe">|</span>
+                <span class="boleto-header-item boleto-linha">
+                    <?php echo $linha_digitavel; ?>
+                </span>
+            </div>
+            <?php else : ?>
             <div class="logocontainer">
                 <div class="logobanco">
                     <img src="<?php echo $logo_banco; ?>" alt="logotipo do banco">
@@ -32,6 +47,7 @@
                 <div class="codbanco"><?php echo $codigo_banco_com_dv ?></div>
             </div>
             <div class="linha-digitavel"><?php echo $linha_digitavel ?></div>
+            <?php endif; ?>
         </td>
     </tr>
     <tr>
