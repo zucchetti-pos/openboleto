@@ -67,6 +67,19 @@
             line-height: 11px !important;
         }
 
+        .carne-recibo .table-boleto tr:nth-last-child(-n+2) .conteudo {
+            height: 24px !important;
+            min-height: 18px !important;
+            line-height: 9px !important;
+            white-space: normal;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+
+        .carne-recibo .table-boleto {
+            table-layout: fixed;
+        }
+
         .linha-pontilhada {
             font-size: 7px;
             line-height: 8px;
@@ -173,23 +186,16 @@
                     </tr>
 
                     <tr>
+                        <td>
+                            <div class="titulo">Benefíciario</div>
+                            <div class="conteudo"><?php echo $cedente . ' - ' . $cedente_endereco1 ?></div>
+                        </td>
+                    </tr>
+
+                    <tr>
                         <td class="bottomborder">
                             <div class="titulo">Pagador</div>
-                            <div class="conteudo"><?php echo $cedente ?></div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td class="bottomborder">
-                            <div class="titulo">CNPJ do Beneficiário</div>
-                            <div class="conteudo"><?php echo $cedente_cpf_cnpj ?></div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td class="bottomborder">
-                            <div class="titulo">Endereço do Beneficiário</div>
-                            <div class="conteudo"><?php echo $cedente_endereco1 ?></div>
+                            <div class="conteudo"><?php echo $sacado . ' - ' . $sacado_endereco1 ?></div>
                         </td>
                     </tr>
                 </table>
