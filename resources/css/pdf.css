@@ -32,3 +32,24 @@ body{
     display: inline-block;
     width:24%;
 }
+
+.beneficiario-limitado,
+.pagador-limitado {
+    overflow: hidden;
+}
+
+.beneficiario-limitado .conteudo,
+.pagador-limitado .conteudo {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.beneficiario-limitado .float_left {
+    max-width: 75%;
+}
+
+.beneficiario-limitado .cpf_cnpj {
+    max-width: 24%;
+}
