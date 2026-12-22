@@ -195,6 +195,17 @@ body{
     position: relative;
 }
 
+.sicoob-only .boleto-header {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1;
+    position: relative;
+}
+
+.sicoob-only .boleto-header > .boleto-logo img {
+    height: 20px;
+}
+
 .sicoob-only .boleto-logo {
     vertical-align: bottom;
     margin-right: 2px;
