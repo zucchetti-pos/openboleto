@@ -147,11 +147,15 @@ class Caixa extends BoletoAbstract
     public function getCampoLivre()
     {
         $nossoNumero = $this->gerarNossoNumero();
-        $beneficiario = $this->getConta();
+        $codigo = $this->getCodigoBeneficiarioSemDv();
 
-        // Código do beneficiário + DV]
-        $modulo = self::modulo11($beneficiario);
-        $campoLivre = $beneficiario . $modulo['digito'];
+        if ($codigo > 999999) {
+            $campoLivre = self::zeroFill($codigo, 7);
+        } else {
+            $beneficiario = self::zeroFill($codigo, 6);
+            $modulo = self::modulo11($beneficiario);
+            $campoLivre = $beneficiario . $modulo['digito'];
+        }
 
         // Sequencia 1 (posições 3-5 NN) + Constante 1 (1 => registrada, 2 => sem registro)
         $carteira = $this->getCarteira();
@@ -178,7 +182,22 @@ class Caixa extends BoletoAbstract
 
     public function getAgenciaCodigoCedente()
     {
-        $agencia = $this->getAgenciaDv() !== null ? $this->getAgencia() . '-' . $this->getAgenciaDv() : $this->getAgencia();
-        return $agencia . ' / ' . $this->getCodigoBeneficiario();
+        $agencia = str_pad($this->getAgencia(), 4, '0', STR_PAD_LEFT);
+        if ($this->getAgenciaDv() !== null) {
+            $agencia .= '-' . $this->getAgenciaDv();
+        }
+
+        $codigo = $this->getCodigoBeneficiarioSemDv();
+        $modulo = self::modulo11($codigo);
+
+        return $agencia . ' / ' . str_pad($codigo, 6, '0', STR_PAD_LEFT) . '-' . $modulo['digito'];
+    }
+
+    private function getCodigoBeneficiarioSemDv()
+    {
+        $codigo = $this->getCodigoBeneficiario() ?: $this->getConta();
+        $partes = explode('-', $codigo);
+
+        return substr(ltrim(preg_replace('/\D/', '', $partes[0]), '0'), 0, 7);
     }
 }

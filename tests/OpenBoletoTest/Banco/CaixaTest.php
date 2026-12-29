@@ -27,4 +27,37 @@ class CaixaTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('24000005000000061-2', (string) $instance->getNossoNumero());
     }
 
+    /**
+     * @dataProvider codigosBeneficiario
+     */
+    public function testCampoLivreUsaCodigoDoBeneficiario($codigo, $inicioCampoLivre, $agenciaCodigo)
+    {
+        $instance = new Caixa(array(
+            'dataVencimento' => new \DateTime('2026-12-23'),
+            'valor' => 50,
+            'sequencial' => 2,
+            'agencia' => '12',
+            'carteira' => 'RG',
+            'conta' => '98765',
+            'codigoBeneficiario' => $codigo,
+        ));
+
+        $this->assertSame(25, strlen($instance->getCampoLivre()));
+        $this->assertSame(44, strlen($instance->getNumeroFebraban()));
+        $this->assertStringStartsWith($inicioCampoLivre, $instance->getCampoLivre());
+        $this->assertSame($agenciaCodigo, $instance->getAgenciaCodigoCedente());
+    }
+
+    public static function codigosBeneficiario()
+    {
+        return array(
+            'sete digitos' => array('1234567', '1234567000', '0012 / 1234567-9'),
+            'sete digitos com dv' => array('1234567-9', '1234567000', '0012 / 1234567-9'),
+            'dv sem separador' => array('12345679', '1234567000', '0012 / 1234567-9'),
+            'inicio da faixa de sete digitos' => array('1100000', '1100000000', '0012 / 1100000-7'),
+            'seis digitos' => array('123456', '1234560000', '0012 / 123456-0'),
+            'sem codigo usa a conta' => array(null, '0987654', '0012 / 098765-4'),
+        );
+    }
 }
+
