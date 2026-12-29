@@ -20,6 +20,7 @@ class CaixaTest extends \PHPUnit\Framework\TestCase
             'agencia' => '0501',
             'carteira' => 'SR',
             'conta' => '433756',
+            'codigoBeneficiario' => '433756',
         ));
 
         $this->assertInstanceOf('OpenBoleto\\Banco\\Caixa', $instance);
@@ -56,7 +57,38 @@ class CaixaTest extends \PHPUnit\Framework\TestCase
             'dv sem separador' => array('12345679', '1234567000', '0012 / 1234567-9'),
             'inicio da faixa de sete digitos' => array('1100000', '1100000000', '0012 / 1100000-7'),
             'seis digitos' => array('123456', '1234560000', '0012 / 123456-0'),
-            'sem codigo usa a conta' => array(null, '0987654', '0012 / 098765-4'),
+        );
+    }
+
+    /**
+     * @dataProvider codigosBeneficiarioInvalidos
+     */
+    public function testCodigoDoBeneficiarioInvalidoLancaExcecao($codigo)
+    {
+        $instance = new Caixa(array(
+            'dataVencimento' => new \DateTime('2026-12-23'),
+            'valor' => 50,
+            'sequencial' => 2,
+            'agencia' => '12',
+            'carteira' => 'RG',
+            'conta' => '98765',
+            'codigoBeneficiario' => $codigo,
+        ));
+
+        $this->expectException('OpenBoleto\\Exception');
+        $this->expectExceptionMessage('Código do beneficiário da Caixa não informado ou inválido');
+
+        $instance->getCampoLivre();
+    }
+
+    public static function codigosBeneficiarioInvalidos()
+    {
+        return array(
+            'nao informado' => array(null),
+            'vazio' => array(''),
+            'so zeros' => array('000000'),
+            'oito digitos sem dv valido' => array('12345678'),
+            'mais de oito digitos' => array('123456789012'),
         );
     }
 }
