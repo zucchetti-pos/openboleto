@@ -147,11 +147,7 @@ class Caixa extends BoletoAbstract
     public function getCampoLivre()
     {
         $nossoNumero = $this->gerarNossoNumero();
-        $beneficiario = $this->getConta();
-
-        // Código do beneficiário + DV]
-        $modulo = self::modulo11($beneficiario);
-        $campoLivre = $beneficiario . $modulo['digito'];
+        $campoLivre = $this->getBeneficiarioCampoLivre();
 
         // Sequencia 1 (posições 3-5 NN) + Constante 1 (1 => registrada, 2 => sem registro)
         $carteira = $this->getCarteira();
@@ -178,7 +174,51 @@ class Caixa extends BoletoAbstract
 
     public function getAgenciaCodigoCedente()
     {
-        $agencia = $this->getAgenciaDv() !== null ? $this->getAgencia() . '-' . $this->getAgenciaDv() : $this->getAgencia();
-        return $agencia . ' / ' . $this->getCodigoBeneficiario();
+        $agencia = str_pad($this->getAgencia(), 4, '0', STR_PAD_LEFT);
+        if ($this->getAgenciaDv() !== null) {
+            $agencia .= '-' . $this->getAgenciaDv();
+        }
+
+        $codigo = $this->getCodigoBeneficiarioSemDv();
+        $modulo = self::modulo11($codigo);
+
+        return $agencia . ' / ' . str_pad($codigo, 6, '0', STR_PAD_LEFT) . '-' . $modulo['digito'];
+    }
+
+    private function getBeneficiarioCampoLivre()
+    {
+        $codigo = $this->getCodigoBeneficiarioSemDv();
+
+        if ($codigo > 999999) {
+            return self::zeroFill($codigo, 7);
+        }
+
+        $beneficiario = self::zeroFill($codigo, 6);
+        $modulo = self::modulo11($beneficiario);
+
+        return $beneficiario . $modulo['digito'];
+    }
+
+    private function getCodigoBeneficiarioSemDv()
+    {
+        $partes = explode('-', (string) $this->getCodigoBeneficiario());
+        $codigo = ltrim(preg_replace('/\D/', '', $partes[0]), '0');
+
+        if (strlen($codigo) === 8 && $this->terminaComDv($codigo)) {
+            $codigo = substr($codigo, 0, 7);
+        }
+
+        if ($codigo === '' || strlen($codigo) > 7) {
+            throw new Exception('Código do beneficiário da Caixa não informado ou inválido. Revise a configuração de boleto da conta.');
+        }
+
+        return $codigo;
+    }
+
+    private function terminaComDv($codigo)
+    {
+        $modulo = self::modulo11(substr($codigo, 0, -1));
+
+        return (string) $modulo['digito'] === substr($codigo, -1);
     }
 }
