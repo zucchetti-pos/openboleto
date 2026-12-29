@@ -3,6 +3,7 @@
 namespace OpenBoletoTest\Banco;
 
 use OpenBoleto\Banco\Caixa;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class CaixaTest extends \PHPUnit\Framework\TestCase
 {
@@ -28,9 +29,7 @@ class CaixaTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('24000005000000061-2', (string) $instance->getNossoNumero());
     }
 
-    /**
-     * @dataProvider codigosBeneficiario
-     */
+    #[DataProvider('codigosBeneficiario')]
     public function testCampoLivreUsaCodigoDoBeneficiario($codigo, $inicioCampoLivre, $agenciaCodigo)
     {
         $instance = new Caixa(array(
@@ -60,9 +59,7 @@ class CaixaTest extends \PHPUnit\Framework\TestCase
         );
     }
 
-    /**
-     * @dataProvider codigosBeneficiarioInvalidos
-     */
+    #[DataProvider('codigosBeneficiarioInvalidos')]
     public function testCodigoDoBeneficiarioInvalidoLancaExcecao($codigo)
     {
         $instance = new Caixa(array(
